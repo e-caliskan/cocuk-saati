@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>🎈 Çocuk Saati - Zaman Takip Uygulaması</title>
+    <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+    <!-- Settings Button -->
+    <button class="settings-btn" id="settingsBtn" aria-label="Ayarlar">⚙️</button>
+    
+    <!-- Calendar Button -->
+    <button class="calendar-btn" id="calendarBtn" aria-label="Takvim">📅</button>
+
+    <!-- Main Container -->
+    <div class="container">
+        <header>
+            <h1 class="app-title">🎈 Çocuk Saati 🎈</h1>
+            <p class="date-display" id="dateDisplay"></p>
+            <div class="streak-display" id="streakDisplay"></div>
+        </header>
+
+        <!-- Time Categories -->
+        <div class="time-categories">
+            <!-- Meal Time -->
+            <div class="time-card" data-category="meal">
+                <div class="card-header">
+                    <h2 class="category-title">🍽️ Yemek Saati</h2>
+                    <button class="reset-btn" data-category="meal" aria-label="Sıfırla">🔄</button>
+                </div>
+                <div class="progress-container">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring-circle-bg" cx="100" cy="100" r="90"></circle>
+                        <circle class="progress-ring-circle meal-progress" cx="100" cy="100" r="90" id="mealProgress"></circle>
+                    </svg>
+                    <div class="time-display-center">
+                        <div class="time-text" id="mealTime">30:00</div>
+                        <div class="status-text" id="mealStatus">Hazır</div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="control-btn start-btn" data-category="meal" data-action="start">
+                        <span class="btn-icon">▶️</span>
+                        <span class="btn-text">BAŞLA</span>
+                    </button>
+                    <button class="control-btn pause-btn hidden" data-category="meal" data-action="pause">
+                        <span class="btn-icon">⏸️</span>
+                        <span class="btn-text">DURAKLAT</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Screen Time -->
+            <div class="time-card" data-category="screen">
+                <div class="card-header">
+                    <h2 class="category-title">📱 Ekran Saati</h2>
+                    <button class="reset-btn" data-category="screen" aria-label="Sıfırla">🔄</button>
+                </div>
+                <div class="progress-container">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring-circle-bg" cx="100" cy="100" r="90"></circle>
+                        <circle class="progress-ring-circle screen-progress" cx="100" cy="100" r="90" id="screenProgress"></circle>
+                    </svg>
+                    <div class="time-display-center">
+                        <div class="time-text" id="screenTime">30:00</div>
+                        <div class="status-text" id="screenStatus">Hazır</div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="control-btn start-btn" data-category="screen" data-action="start">
+                        <span class="btn-icon">▶️</span>
+                        <span class="btn-text">BAŞLA</span>
+                    </button>
+                    <button class="control-btn pause-btn hidden" data-category="screen" data-action="pause">
+                        <span class="btn-icon">⏸️</span>
+                        <span class="btn-text">DURAKLAT</span>
+                    </button>
+                </div>
+            </div>
+
+            <!-- Play Time -->
+            <div class="time-card" data-category="play">
+                <div class="card-header">
+                    <h2 class="category-title">🎈 Gezme Saati</h2>
+                    <button class="reset-btn" data-category="play" aria-label="Sıfırla">🔄</button>
+                </div>
+                <div class="progress-container">
+                    <svg class="progress-ring" width="200" height="200">
+                        <circle class="progress-ring-circle-bg" cx="100" cy="100" r="90"></circle>
+                        <circle class="progress-ring-circle play-progress" cx="100" cy="100" r="90" id="playProgress"></circle>
+                    </svg>
+                    <div class="time-display-center">
+                        <div class="time-text" id="playTime">30:00</div>
+                        <div class="status-text" id="playStatus">Hazır</div>
+                    </div>
+                </div>
+                <div class="controls">
+                    <button class="control-btn start-btn" data-category="play" data-action="start">
+                        <span class="btn-icon">▶️</span>
+                        <span class="btn-text">BAŞLA</span>
+                    </button>
+                    <button class="control-btn pause-btn hidden" data-category="play" data-action="pause">
+                        <span class="btn-icon">⏸️</span>
+                        <span class="btn-text">DURAKLAT</span>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Mascot Character -->
+        <div class="mascot" id="mascot">
+            <div class="mascot-face">😊</div>
+            <div class="mascot-message" id="mascotMessage">Harika gidiyorsun!</div>
+        </div>
+    </div>
+
+    <!-- Cascade Warning Modal -->
+    <div class="modal hidden" id="cascadeModal">
+        <div class="modal-content warning-modal">
+            <div class="warning-icon">⚠️</div>
+            <h2 class="modal-title" id="cascadeTitle">Dikkat!</h2>
+            <p class="modal-message" id="cascadeMessage"></p>
+            <button class="modal-btn" id="cascadeOkBtn">Tamam</button>
+        </div>
+    </div>
+
+    <!-- Calendar Modal -->
+    <div class="modal hidden" id="calendarModal">
+        <div class="modal-content calendar-modal">
+            <button class="close-btn" id="closeCalendar">✖️</button>
+            <h2 class="modal-title">📅 Takvim</h2>
+            <div class="calendar-header">
+                <button class="nav-btn" id="prevMonth">◀️</button>
+                <h3 class="month-year" id="monthYear"></h3>
+                <button class="nav-btn" id="nextMonth">▶️</button>
+            </div>
+            <div class="calendar-grid" id="calendarGrid"></div>
+            <div class="day-details hidden" id="dayDetails">
+                <h3 class="details-title" id="detailsDate"></h3>
+                <div class="details-content" id="detailsContent"></div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Settings Modal -->
+    <div class="modal hidden" id="settingsModal">
+        <div class="modal-content settings-modal">
+            <button class="close-btn" id="closeSettings">✖️</button>
+            <h2 class="modal-title">⚙️ Ayarlar</h2>
+            
+            <div class="settings-section">
+                <h3>Zaman Limitleri (Dakika)</h3>
+                <div class="setting-item">
+                    <label>🍽️ Yemek Saati:</label>
+                    <input type="number" id="mealLimit" min="1" max="120" value="30">
+                </div>
+                <div class="setting-item">
+                    <label>📱 Ekran Saati:</label>
+                    <input type="number" id="screenLimit" min="1" max="120" value="30">
+                </div>
+                <div class="setting-item">
+                    <label>🎈 Gezme Saati:</label>
+                    <input type="number" id="playLimit" min="1" max="120" value="30">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Güvenlik</h3>
+                <div class="setting-item">
+                    <label>🔒 Şifre:</label>
+                    <input type="password" id="passwordInput" value="1234" maxlength="10">
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Ses Efektleri</h3>
+                <div class="setting-item">
+                    <label>Ses:</label>
+                    <label class="toggle">
+                        <input type="checkbox" id="soundToggle" checked>
+                        <span class="toggle-slider"></span>
+                    </label>
+                </div>
+            </div>
+
+            <div class="settings-section">
+                <h3>Veri Yönetimi</h3>
+                <button class="settings-btn-action" id="exportData">📤 Verileri Dışa Aktar</button>
+                <button class="settings-btn-action" id="importData">📥 Verileri İçe Aktar</button>
+                <input type="file" id="importFile" accept=".json" class="hidden">
+                <button class="settings-btn-action danger" id="resetAllData">🗑️ Tüm Verileri Sil</button>
+            </div>
+
+            <button class="modal-btn" id="saveSettings">Kaydet</button>
+        </div>
+    </div>
+
+    <!-- Password Modal -->
+    <div class="modal hidden" id="passwordModal">
+        <div class="modal-content password-modal">
+            <div class="password-header">
+                <h2 class="modal-title" id="passwordTitle">🔒 Şifre Girin</h2>
+                <p class="password-message" id="passwordMessage">Devam etmek için şifre gerekli</p>
+            </div>
+            <div class="password-input-container">
+                <input type="password" id="passwordInputField" class="password-input" placeholder="Şifre" maxlength="10" autocomplete="off">
+                <button class="password-toggle" id="passwordToggle" type="button">👁️</button>
+            </div>
+            <div class="password-error hidden" id="passwordError">❌ Yanlış şifre!</div>
+            <div class="password-buttons">
+                <button class="modal-btn secondary" id="passwordCancel">İptal</button>
+                <button class="modal-btn primary" id="passwordSubmit">Tamam</button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Celebration Overlay -->
+    <div class="celebration hidden" id="celebration">
+        <div class="confetti" id="confetti"></div>
+        <div class="celebration-message">
+            <h2>🎉 Harika İş! 🎉</h2>
+            <p>Bugünü tamamladın!</p>
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+</html>
